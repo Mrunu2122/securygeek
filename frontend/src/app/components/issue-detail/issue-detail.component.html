@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>Issue Details</h2>
+
+<mat-dialog-content>
+  <div class="issue-detail">
+    <div class="detail-header">
+      <h1 class="issue-title">{{ issue.title }}</h1>
+      <div class="detail-meta">
+        <span class="detail-id">#{{ issue.id }}</span>
+        <span class="detail-created">
+          Created on {{ formatDate(issue.created_at) }}
+        </span>
+        <span class="detail-updated" *ngIf="issue.updated_at !== issue.created_at">
+          • Updated on {{ formatDate(issue.updated_at) }}
+        </span>
+      </div>
+    </div>
+    
+    <div class="detail-content">
+      <div class="detail-row">
+        <div class="detail-label">Status</div>
+        <div class="detail-value">
+          <span class="status-badge" [ngClass]="'status-' + issue.status">
+            {{ getStatusDisplay(issue.status) }}
+          </span>
+        </div>
+      </div>
+      
+      <div class="detail-row">
+        <div class="detail-label">Priority</div>
+        <div class="detail-value">
+          <span class="priority-badge" [ngClass]="'priority-' + issue.priority">
+            {{ getPriorityDisplay(issue.priority) }}
+          </span>
+        </div>
+      </div>
+      
+      <div class="detail-row" *ngIf="issue.assignee">
+        <div class="detail-label">Assignee</div>
+        <div class="detail-value">
+          <mat-icon class="assignee-icon">person</mat-icon>
+          {{ issue.assignee }}
+        </div>
+      </div>
+      
+      <div class="detail-description" *ngIf="issue.description">
+        <div class="detail-label">Description</div>
+        <div class="description-content">
+          {{ issue.description }}
+        </div>
+      </div>
+      
+      <div class="detail-json" *ngIf="issue">
+        <div class="detail-label">Raw JSON</div>
+        <pre class="json-content">{{ issue | json }}</pre>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

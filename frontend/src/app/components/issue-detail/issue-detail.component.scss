@@ -1,0 +1,161 @@
+.mat-dialog-content {
+  padding: 20px 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.issue-detail {
+  .detail-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    
+    .issue-title {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: rgba(0, 0, 0, 0.87);
+    }
+    
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 14px;
+      
+      .detail-id {
+        font-family: monospace;
+        background: rgba(0, 0, 0, 0.05);
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-right: 12px;
+      }
+      
+      .detail-created,
+      .detail-updated {
+        margin-right: 12px;
+      }
+    }
+  }
+  
+  .detail-content {
+    .detail-row {
+      display: flex;
+      margin-bottom: 16px;
+      
+      .detail-label {
+        width: 120px;
+        font-weight: 500;
+        color: rgba(0, 0, 0, 0.87);
+      }
+      
+      .detail-value {
+        flex: 1;
+        color: rgba(0, 0, 0, 0.87);
+        
+        .assignee-icon {
+          position: relative;
+          top: 6px;
+          margin-right: 8px;
+          color: rgba(0, 0, 0, 0.54);
+        }
+      }
+    }
+    
+    .detail-description,
+    .detail-json {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      
+      .detail-label {
+        font-weight: 500;
+        margin-bottom: 12px;
+        color: rgba(0, 0, 0, 0.87);
+      }
+      
+      .description-content {
+        white-space: pre-wrap;
+        line-height: 1.6;
+        color: rgba(0, 0, 0, 0.87);
+      }
+      
+      .json-content {
+        background: #f5f5f5;
+        padding: 12px;
+        border-radius: 4px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+  
+  // Status and priority badges
+  .status-badge,
+  .priority-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  
+  .status-badge {
+    &.status-open {
+      background-color: #e3f2fd;
+      color: #1976d2;
+    }
+    
+    &.status-in_progress {
+      background-color: #fff8e1;
+      color: #ff8f00;
+    }
+    
+    &.status-resolved,
+    &.status-closed {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+  }
+  
+  .priority-badge {
+    &.priority-low {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+    
+    &.priority-medium {
+      background-color: #fff8e1;
+      color: #ff8f00;
+    }
+    
+    &.priority-high {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+    
+    &.priority-critical {
+      background-color: #f3e5f5;
+      color: #6a1b9a;
+      font-weight: bold;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 600px) {
+  .detail-row {
+    flex-direction: column;
+    
+    .detail-label {
+      width: 100% !important;
+      margin-bottom: 4px;
+    }
+  }
+}

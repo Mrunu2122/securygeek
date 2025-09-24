@@ -1,0 +1,61 @@
+<h2 mat-dialog-title>{{ formTitle }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="issueForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" placeholder="Enter issue title" required>
+      <mat-error *ngIf="issueForm.get('title')?.hasError('required')">
+        Title is required
+      </mat-error>
+      <mat-error *ngIf="issueForm.get('title')?.hasError('maxlength')">
+        Title must be less than 200 characters
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" placeholder="Enter issue description" rows="4"></textarea>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="form-field-half">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" required>
+          <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+            {{ status.viewValue }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field-half">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority" required>
+          <mat-option *ngFor="let priority of priorityOptions" [value]="priority.value">
+            {{ priority.viewValue }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Assignee (Email)</mat-label>
+      <input matInput formControlName="assignee" type="email" placeholder="Enter assignee email">
+      <mat-hint>Leave empty if unassigned</mat-hint>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting">
+    Cancel
+  </button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="onSubmit()" 
+    [disabled]="issueForm.invalid || isSubmitting"
+    [class.spinner]="isSubmitting">
+    {{ submitButtonText }}
+  </button>
+</mat-dialog-actions>
